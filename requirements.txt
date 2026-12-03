@@ -1,0 +1,7 @@
+asgiref==3.13.0
+Django==6.0.10
+django-mongodb-backend==6.0.4
+dnspython==2.9.2
+pymongo==4.20.2
+sqlparse==0.6.1
+tzdata==2026.6

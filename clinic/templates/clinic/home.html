@@ -1,0 +1,59 @@
+{% extends "clinic/base.html" %}
+{% block title %}Home - Bahrain Care Clinic{% endblock %}
+
+{% block content %}
+<div class="p-4 mb-4 bg-white rounded-3 shadow-sm">
+  <h1 class="h3 mb-1">Welcome to Bahrain Care Clinic</h1>
+  <p class="text-muted mb-3">Manage patients, doctors and appointments in one place.</p>
+  <a class="btn btn-primary me-2" href="{% url 'appointment_create' %}"><i class="bi bi-calendar-plus"></i> Book appointment</a>
+  <a class="btn btn-outline-primary me-2" href="{% url 'patient_create' %}"><i class="bi bi-person-plus"></i> Add patient</a>
+  <a class="btn btn-outline-primary" href="{% url 'doctor_create' %}"><i class="bi bi-person-badge"></i> Add doctor</a>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3">
+    <div class="card stat-card shadow-sm" style="border-left-color:#0d6efd">
+      <div class="card-body"><div class="text-muted small">Patients</div><div class="fs-2 fw-bold">{{ patient_count }}</div></div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="card stat-card shadow-sm" style="border-left-color:#198754">
+      <div class="card-body"><div class="text-muted small">Doctors</div><div class="fs-2 fw-bold">{{ doctor_count }}</div></div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="card stat-card shadow-sm" style="border-left-color:#0dcaf0">
+      <div class="card-body"><div class="text-muted small">Scheduled appointments</div><div class="fs-2 fw-bold">{{ scheduled_count }}</div></div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="card stat-card shadow-sm" style="border-left-color:#dc3545">
+      <div class="card-body"><div class="text-muted small">Cancelled appointments</div><div class="fs-2 fw-bold">{{ cancelled_count }}</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-header bg-white fw-semibold">Upcoming appointments</div>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr><th>ID</th><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th></tr>
+      </thead>
+      <tbody>
+      {% for a in upcoming %}
+        <tr>
+          <td>{{ a.appointment_id }}</td>
+          <td>{{ a.patient_name }}</td>
+          <td>{{ a.doctor_name }}</td>
+          <td>{{ a.appointment_date|date:"d M Y" }}</td>
+          <td>{{ a.appointment_time }}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="5" class="text-center text-muted py-3">No upcoming appointments.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
